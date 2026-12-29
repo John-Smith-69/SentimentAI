@@ -1,0 +1,11 @@
+
+fastapi
+uvicorn[standard]
+scikit-learn==1.10.0
+pandas==2.3.3
+numpy==2.6.0
+joblib
+mlflow==3.19.0
+evidently==0.7.23
+pytest
+httpx
