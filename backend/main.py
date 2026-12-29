@@ -10,7 +10,8 @@ from backend.database import (
     initialize_database,
     save_analysis,
     get_analyses,
-    delete_analysis
+    delete_analysis,
+    get_connection
 )
 
 # ==========================================
@@ -91,11 +92,37 @@ def home():
 
 @app.get("/health")
 def health():
-    return {
-        "status": "healthy",
-        "model_loaded": True,
-        "database": "SQLite"
-    }
+
+    database_type = (
+        "PostgreSQL"
+        if os.getenv("DATABASE_URL")
+        else "SQLite"
+    )
+
+    try:
+        connection = get_connection()
+
+        try:
+            connection.execute("SELECT 1")
+        finally:
+            connection.close()
+
+        return {
+            "status": "healthy",
+            "model_loaded": True,
+            "database": database_type,
+            "database_connected": True
+        }
+
+    except Exception as error:
+
+        return {
+            "status": "unhealthy",
+            "model_loaded": True,
+            "database": database_type,
+            "database_connected": False,
+            "error": str(error)
+        }
 
 
 # ==========================================
