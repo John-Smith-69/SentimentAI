@@ -14,8 +14,15 @@ export default function Analyze({ onSaved }: { onSaved: () => void }) {
   async function run() {
     setLoading(true); setResult(null);
     try {
-      setResult(await analyze(text.trim(), language)); onSaved(); notify(true, 'Analyse terminée.');
-    } catch (e) { notify(false, (e as Error).message); }
+      const analysis = await analyze(text.trim(), language);
+      setResult(analysis);
+
+      await onSaved();
+
+      notify(true, 'Analyse terminée.');
+    } catch (e) {
+      notify(false, (e as Error).message);
+    }
     finally { setLoading(false); }
   }
 

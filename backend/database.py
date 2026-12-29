@@ -1,7 +1,11 @@
 
-import sqlite3
 import os
+import sqlite3
 from datetime import datetime, timezone
+
+import psycopg
+from psycopg.rows import dict_row
+
 
 PROJECT_DIR = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
@@ -12,10 +16,30 @@ DATABASE_PATH = os.path.join(
     "sentimentai.db"
 )
 
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 
 def get_connection():
+    """
+    PostgreSQL sur Render.
+    SQLite en environnement local.
+    """
+
+    if DATABASE_URL:
+        url = DATABASE_URL.replace(
+            "postgres://",
+            "postgresql://",
+            1
+        )
+
+        return psycopg.connect(
+            url,
+            row_factory=dict_row
+        )
+
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
+
     return connection
 
 
@@ -23,19 +47,34 @@ def initialize_database():
 
     connection = get_connection()
 
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS analyses (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            text TEXT NOT NULL,
-            language TEXT NOT NULL,
-            sentiment TEXT NOT NULL,
-            confidence REAL NOT NULL,
-            created_at TEXT NOT NULL
-        )
-    """)
+    try:
+        if DATABASE_URL:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS analyses (
+                    id BIGSERIAL PRIMARY KEY,
+                    text TEXT NOT NULL,
+                    language TEXT NOT NULL,
+                    sentiment TEXT NOT NULL,
+                    confidence DOUBLE PRECISION NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+            """)
+        else:
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS analyses (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    text TEXT NOT NULL,
+                    language TEXT NOT NULL,
+                    sentiment TEXT NOT NULL,
+                    confidence REAL NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+            """)
 
-    connection.commit()
-    connection.close()
+        connection.commit()
+
+    finally:
+        connection.close()
 
 
 def save_analysis(text, language, sentiment, confidence):
@@ -46,60 +85,103 @@ def save_analysis(text, language, sentiment, confidence):
         timezone.utc
     ).isoformat()
 
-    cursor = connection.execute("""
-        INSERT INTO analyses (
-            text,
-            language,
-            sentiment,
-            confidence,
-            created_at
-        )
-        VALUES (?, ?, ?, ?, ?)
-    """, (
-        text,
-        language,
-        sentiment,
-        confidence,
-        created_at
-    ))
+    try:
+        if DATABASE_URL:
+            cursor = connection.execute("""
+                INSERT INTO analyses (
+                    text,
+                    language,
+                    sentiment,
+                    confidence,
+                    created_at
+                )
+                VALUES (%s, %s, %s, %s, %s)
+                RETURNING id
+            """, (
+                text,
+                language,
+                sentiment,
+                confidence,
+                created_at
+            ))
 
-    analysis_id = cursor.lastrowid
+            analysis_id = cursor.fetchone()["id"]
 
-    connection.commit()
-    connection.close()
+        else:
+            cursor = connection.execute("""
+                INSERT INTO analyses (
+                    text,
+                    language,
+                    sentiment,
+                    confidence,
+                    created_at
+                )
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                text,
+                language,
+                sentiment,
+                confidence,
+                created_at
+            ))
 
-    return analysis_id
+            analysis_id = cursor.lastrowid
+
+        connection.commit()
+
+        return analysis_id
+
+    finally:
+        connection.close()
 
 
 def get_analyses(limit=100):
 
     connection = get_connection()
 
-    rows = connection.execute("""
-        SELECT *
-        FROM analyses
-        ORDER BY id DESC
-        LIMIT ?
-    """, (limit,)).fetchall()
+    try:
+        if DATABASE_URL:
+            rows = connection.execute("""
+                SELECT *
+                FROM analyses
+                ORDER BY id DESC
+                LIMIT %s
+            """, (limit,)).fetchall()
 
-    connection.close()
+        else:
+            rows = connection.execute("""
+                SELECT *
+                FROM analyses
+                ORDER BY id DESC
+                LIMIT ?
+            """, (limit,)).fetchall()
 
-    return [dict(row) for row in rows]
+        return [dict(row) for row in rows]
+
+    finally:
+        connection.close()
 
 
 def delete_analysis(analysis_id):
 
     connection = get_connection()
 
-    cursor = connection.execute("""
-        DELETE FROM analyses
-        WHERE id = ?
-    """, (analysis_id,))
+    try:
+        if DATABASE_URL:
+            cursor = connection.execute("""
+                DELETE FROM analyses
+                WHERE id = %s
+            """, (analysis_id,))
 
-    connection.commit()
+        else:
+            cursor = connection.execute("""
+                DELETE FROM analyses
+                WHERE id = ?
+            """, (analysis_id,))
 
-    deleted = cursor.rowcount > 0
+        connection.commit()
 
-    connection.close()
+        return cursor.rowcount > 0
 
-    return deleted
+    finally:
+        connection.close()

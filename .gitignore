@@ -8,3 +8,4 @@ monitoring/reports/
 frontend/node_modules/
 frontend/dist/
 .DS_Store
+history_backup.json
