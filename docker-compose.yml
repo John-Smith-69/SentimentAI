@@ -1,0 +1,10 @@
+
+services:
+  sentimentai-api:
+    build: .
+    container_name: sentimentai-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./sentimentai.db:/app/sentimentai.db
+    restart: unless-stopped

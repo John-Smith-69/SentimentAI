@@ -1,0 +1,14 @@
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.github/
+node_modules/
+frontend/node_modules/
+mlruns/
+mlflow.db
+monitoring/reports/
+.pytest_cache/
+.vscode/
