@@ -1,74 +1,58 @@
 
 import os
-import sqlite3
-import pandas as pd
+from datetime import datetime, timezone
+from pathlib import Path
 
+import pandas as pd
+import psycopg
 from evidently import Report
 from evidently.presets import DataDriftPreset
+from psycopg.rows import dict_row
+
 
 # ==========================================
 # CHEMINS DU PROJET
 # ==========================================
 
-PROJECT_DIR = os.path.dirname(
-    os.path.dirname(os.path.abspath(__file__))
-)
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 
-DATASET_PATH = os.path.join(
-    PROJECT_DIR,
-    "dataset",
-    "raw",
-    "sentiments.csv"
-)
+DATASET_PATH = PROJECT_DIR / "dataset" / "raw" / "sentiments.csv"
 
-DATABASE_PATH = os.path.join(
-    PROJECT_DIR,
-    "sentimentai.db"
-)
+REPORT_DIR = PROJECT_DIR / "monitoring" / "reports"
 
-REPORT_DIR = os.path.join(
-    PROJECT_DIR,
-    "monitoring",
-    "reports"
-)
+TIMESTAMP = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
-REPORT_PATH = os.path.join(
-    REPORT_DIR,
-    "data_drift_report.html"
-)
+REPORT_PATH = REPORT_DIR / f"data_drift_report_{TIMESTAMP}.html"
+
 
 # ==========================================
 # PREPARATION DES DONNEES
 # ==========================================
 
 def prepare_features(data):
-
     data = data.copy()
 
     data["text"] = data["text"].fillna("").astype(str)
+    data["language"] = data["language"].fillna("unknown").astype(str)
 
     features = pd.DataFrame()
 
-    features["language"] = data["language"].astype(str)
-
+    features["language"] = data["language"]
     features["text_length"] = data["text"].str.len()
-
-    features["word_count"] = (
-        data["text"].str.split().str.len()
-    )
+    features["word_count"] = data["text"].str.split().str.len()
 
     return features
 
 
 # ==========================================
-# CHARGEMENT DES DONNEES DE REFERENCE
+# DONNEES DE REFERENCE
 # ==========================================
 
 def load_reference_data():
 
-    if not os.path.exists(DATASET_PATH):
+    if not DATASET_PATH.exists():
         raise FileNotFoundError(
-            "Dataset d'entrainement introuvable."
+            f"Dataset introuvable : {DATASET_PATH}"
         )
 
     data = pd.read_csv(DATASET_PATH)
@@ -81,38 +65,52 @@ def load_reference_data():
                 f"Colonne manquante dans le dataset : {column}"
             )
 
+    if data.empty:
+        raise ValueError("Le dataset de reference est vide.")
+
     return prepare_features(data)
 
 
 # ==========================================
-# CHARGEMENT DES DONNEES RECENTES
+# DONNEES RECENTES - POSTGRESQL
 # ==========================================
 
 def load_current_data():
 
-    if not os.path.exists(DATABASE_PATH):
-        raise FileNotFoundError(
-            "Base de donnees SQLite introuvable."
+    database_url = os.getenv("DATABASE_URL")
+
+    if not database_url:
+        raise RuntimeError(
+            "DATABASE_URL absent. Verifie le secret GitHub Actions."
         )
 
-    connection = sqlite3.connect(DATABASE_PATH)
+    print("Connexion a PostgreSQL...")
 
-    try:
-        data = pd.read_sql_query(
-            """
-            SELECT text, language
-            FROM analyses
-            ORDER BY id DESC
-            """,
-            connection
-        )
-    finally:
-        connection.close()
+    with psycopg.connect(
+        database_url,
+        connect_timeout=30,
+        row_factory=dict_row
+    ) as connection:
+
+        with connection.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT text, language
+                FROM analyses
+                ORDER BY id DESC
+                LIMIT 500
+            """)
+
+            rows = cursor.fetchall()
+
+    data = pd.DataFrame(rows)
 
     if data.empty:
         raise ValueError(
-            "Aucune analyse disponible pour le monitoring."
+            "Aucune analyse trouvee dans PostgreSQL."
         )
+
+    print("Connexion PostgreSQL reussie.")
 
     return prepare_features(data)
 
@@ -125,30 +123,24 @@ def generate_report():
 
     print("\n===== SENTIMENTAI : DATA DRIFT MONITORING =====\n")
 
-    reference_data = load_reference_data()
+    print("Source de donnees : PostgreSQL")
 
+    reference_data = load_reference_data()
     current_data = load_current_data()
 
-    print("Donnees de reference :", len(reference_data))
+    print("\nDonnees de reference :", len(reference_data))
     print("Donnees recentes      :", len(current_data))
 
     if len(current_data) < 10:
-        print(
-            "\nATTENTION : moins de 10 analyses recentes."
-        )
-        print(
-            "Le rapport sera genere, mais les resultats "
-            "seront peu fiables statistiquement."
-        )
+        print("\nATTENTION : moins de 10 analyses recentes.")
+        print("Les resultats seront peu fiables statistiquement.")
 
-    # Colonnes utilisees pour detecter les changements
     columns_to_monitor = [
         "language",
         "text_length",
         "word_count"
     ]
 
-    # Configuration Evidently
     report = Report(
         metrics=[
             DataDriftPreset(
@@ -164,23 +156,17 @@ def generate_report():
         current_data=current_data
     )
 
-    # Creer le dossier de rapports si necessaire
-    os.makedirs(
-        REPORT_DIR,
-        exist_ok=True
-    )
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Sauvegarder le rapport HTML
-    snapshot.save_html(REPORT_PATH)
+    snapshot.save_html(str(REPORT_PATH))
+
+    if not REPORT_PATH.exists():
+        raise RuntimeError("Le rapport HTML n'a pas ete genere.")
 
     print("\n===== RESULTAT =====")
-
-    print("Rapport genere avec succes !")
-
-    print("Fichier :", REPORT_PATH)
-
-    print("\nOuvre ce fichier dans ton navigateur pour consulter")
-    print("les resultats de la detection du Data Drift.")
+    print("Monitoring termine avec succes !")
+    print("Rapport genere :", REPORT_PATH)
+    print("Taille du rapport :", REPORT_PATH.stat().st_size, "octets")
 
 
 # ==========================================
@@ -193,6 +179,6 @@ if __name__ == "__main__":
         generate_report()
 
     except Exception as error:
-
         print("\nERREUR DE MONITORING :")
         print(error)
+        raise SystemExit(1)

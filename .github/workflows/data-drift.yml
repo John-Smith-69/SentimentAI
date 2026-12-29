@@ -16,10 +16,10 @@ jobs:
 
     steps:
       - name: Recuperer le projet
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -37,10 +37,10 @@ jobs:
           python monitoring/data_drift.py
 
       - name: Archiver le rapport HTML
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: success()
+        uses: actions/upload-artifact@v7
         with:
           name: sentimentai-data-drift-report
           path: monitoring/reports/*.html
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 7
