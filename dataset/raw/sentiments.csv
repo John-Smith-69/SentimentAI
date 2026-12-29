@@ -1,0 +1,85 @@
+
+text,language,sentiment
+"Ce produit est vraiment excellent, je suis très satisfait.",fr,positif
+"J'adore ce service, il est magnifique.",fr,positif
+"Je suis très content de mon achat.",fr,positif
+"Ce produit est horrible et décevant.",fr,negatif
+"Je déteste cette application, elle ne fonctionne pas.",fr,negatif
+"Je suis vraiment mécontent du service.",fr,negatif
+"Le produit est arrivé aujourd'hui.",fr,neutre
+"J'ai commandé un nouveau téléphone.",fr,neutre
+"Le magasin est ouvert à neuf heures.",fr,neutre
+"This product is amazing, I love it.",en,positif
+"I am very happy with this service.",en,positif
+"This is the best experience ever.",en,positif
+"This application is terrible and useless.",en,negatif
+"I hate this product, it is disappointing.",en,negatif
+"The service was very poor.",en,negatif
+"I received my package today.",en,neutre
+"The store opens at nine o'clock.",en,neutre
+"I bought a new phone yesterday.",en,neutre
+"Tena tsara ity vokatra ity, tiako be.",mg,positif
+"Faly be aho tamin'ity tolotra ity.",mg,positif
+"Mahafinaritra ny fampiasana ity rindranasa ity.",mg,positif
+"Tsy tiako mihitsy ity vokatra ity.",mg,negatif
+"Ratsy dia ratsy ny kalitaon'ity serivisy ity.",mg,negatif
+"Diso fanantenana aho tamin'ity fividianana ity.",mg,negatif
+"Nividy finday vaovao aho androany.",mg,neutre
+"Tonga androany ny entana.",mg,neutre
+"Mivoha amin'ny sivy ora ny fivarotana.",mg,neutre
+
+"Le téléphone fonctionne parfaitement et sa batterie dure longtemps.",fr,positif
+"J'ai beaucoup apprécié cette expérience, tout était bien organisé.",fr,positif
+"Cette publication m'a vraiment remonté le moral.",fr,positif
+"Mon ordinateur tombe constamment en panne, c'est insupportable.",fr,negatif
+"Le service client ne répond jamais à mes demandes.",fr,negatif
+"Je regrette d'avoir installé cette application.",fr,negatif
+"J'ai publié une nouvelle photo sur mon profil ce matin.",fr,neutre
+"Le colis contient deux articles différents.",fr,neutre
+"Cette réunion est prévue pour vendredi après-midi.",fr,neutre
+"The new laptop is fast and works perfectly.",en,positif
+"I really enjoyed reading your post.",en,positif
+"The delivery service exceeded my expectations.",en,positif
+"My internet connection keeps disconnecting. It is frustrating.",en,negatif
+"This restaurant served cold food and the staff were rude.",en,negatif
+"I regret buying this expensive product.",en,negatif
+"I shared a video on my social media account.",en,neutre
+"The meeting starts at ten tomorrow morning.",en,neutre
+"My package contains three different items.",en,neutre
+"Haingana ny finday ary mandeha tsara ny fampiharana.",mg,positif
+"Tena nahafaly ahy ilay lahatsoratra novakiko.",mg,positif
+"Tsara ny fomba nandraisan'izy ireo anay.",mg,positif
+"Miadana be ny aterineto ka manelingelina ahy.",mg,negatif
+"Tsy mandeha intsony ilay fampiharana ka sosotra aho.",mg,negatif
+"Diso fanantenana aho satria simba ilay entana.",mg,negatif
+"Nandefa sary vaovao tao amin'ny kaontiko aho androany.",mg,neutre
+"Rahampitso amin'ny folo maraina ny fivoriana.",mg,neutre
+"Misy entana telo ao anatin'ilay fonosana.",mg,neutre
+
+"Je suis ravi du résultat, exactement ce que j'espérais.",fr,positif
+"Cette chanson me met toujours de bonne humeur.",fr,positif
+"Grâce à cette mise à jour, tout fonctionne mieux.",fr,positif
+"Le vendeur était désagréable et refusait de m'aider.",fr,negatif
+"Je n'arrive plus à accéder à mon compte, c'est frustrant.",fr,negatif
+"Cette expérience a été une véritable perte de temps.",fr,negatif
+"J'ai reçu un message de mon collègue ce matin.",fr,neutre
+"Le prochain événement aura lieu dans notre ville.",fr,neutre
+"J'utilise cette plateforme depuis plusieurs mois.",fr,neutre
+"I am delighted with the final result.",en,positif
+"Your advice helped me solve the problem.",en,positif
+"I had a wonderful time with my friends.",en,positif
+"The update made the application slower and unstable.",en,negatif
+"I waited for hours and nobody helped me.",en,negatif
+"This is the most disappointing experience I have had.",en,negatif
+"I received an email from my manager this morning.",en,neutre
+"The event will take place next Saturday.",en,neutre
+"I have been using this website for several months.",en,neutre
+"Tena faly aho fa nahomby ny ezaka nataoko.",mg,positif
+"Mahafinaritra ahy ny miresaka amin'ny namako.",mg,positif
+"Tsara lavitra noho ny teo aloha ny vokatra.",mg,positif
+"Tsy afa-po tamin'ny fomba nitondrana ahy aho.",mg,negatif
+"Mampalahelo fa tsy mandeha ilay solosaina.",mg,negatif
+"Leo ny miandry aho fa mbola tsy tonga ny valiny.",mg,negatif
+"Niresaka tamin'ny namako tamin'ny alatsinainy aho.",mg,neutre
+"Handeha any an-tanàna izahay rahampitso.",mg,neutre
+"Misy fivoriana hatao amin'ny tolakandro.",mg,neutre

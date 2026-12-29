@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.db
+mlruns/
+monitoring/reports/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
