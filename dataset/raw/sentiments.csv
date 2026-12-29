@@ -1,85 +1,451 @@
-
 text,language,sentiment
-"Ce produit est vraiment excellent, je suis très satisfait.",fr,positif
-"J'adore ce service, il est magnifique.",fr,positif
-"Je suis très content de mon achat.",fr,positif
-"Ce produit est horrible et décevant.",fr,negatif
-"Je déteste cette application, elle ne fonctionne pas.",fr,negatif
-"Je suis vraiment mécontent du service.",fr,negatif
-"Le produit est arrivé aujourd'hui.",fr,neutre
-"J'ai commandé un nouveau téléphone.",fr,neutre
-"Le magasin est ouvert à neuf heures.",fr,neutre
-"This product is amazing, I love it.",en,positif
-"I am very happy with this service.",en,positif
-"This is the best experience ever.",en,positif
-"This application is terrible and useless.",en,negatif
-"I hate this product, it is disappointing.",en,negatif
-"The service was very poor.",en,negatif
-"I received my package today.",en,neutre
-"The store opens at nine o'clock.",en,neutre
-"I bought a new phone yesterday.",en,neutre
-"Tena tsara ity vokatra ity, tiako be.",mg,positif
-"Faly be aho tamin'ity tolotra ity.",mg,positif
-"Mahafinaritra ny fampiasana ity rindranasa ity.",mg,positif
-"Tsy tiako mihitsy ity vokatra ity.",mg,negatif
-"Ratsy dia ratsy ny kalitaon'ity serivisy ity.",mg,negatif
-"Diso fanantenana aho tamin'ity fividianana ity.",mg,negatif
-"Nividy finday vaovao aho androany.",mg,neutre
-"Tonga androany ny entana.",mg,neutre
-"Mivoha amin'ny sivy ora ny fivarotana.",mg,neutre
-
-"Le téléphone fonctionne parfaitement et sa batterie dure longtemps.",fr,positif
-"J'ai beaucoup apprécié cette expérience, tout était bien organisé.",fr,positif
-"Cette publication m'a vraiment remonté le moral.",fr,positif
-"Mon ordinateur tombe constamment en panne, c'est insupportable.",fr,negatif
-"Le service client ne répond jamais à mes demandes.",fr,negatif
-"Je regrette d'avoir installé cette application.",fr,negatif
-"J'ai publié une nouvelle photo sur mon profil ce matin.",fr,neutre
-"Le colis contient deux articles différents.",fr,neutre
-"Cette réunion est prévue pour vendredi après-midi.",fr,neutre
-"The new laptop is fast and works perfectly.",en,positif
-"I really enjoyed reading your post.",en,positif
-"The delivery service exceeded my expectations.",en,positif
-"My internet connection keeps disconnecting. It is frustrating.",en,negatif
-"This restaurant served cold food and the staff were rude.",en,negatif
-"I regret buying this expensive product.",en,negatif
-"I shared a video on my social media account.",en,neutre
-"The meeting starts at ten tomorrow morning.",en,neutre
-"My package contains three different items.",en,neutre
-"Haingana ny finday ary mandeha tsara ny fampiharana.",mg,positif
-"Tena nahafaly ahy ilay lahatsoratra novakiko.",mg,positif
-"Tsara ny fomba nandraisan'izy ireo anay.",mg,positif
-"Miadana be ny aterineto ka manelingelina ahy.",mg,negatif
-"Tsy mandeha intsony ilay fampiharana ka sosotra aho.",mg,negatif
-"Diso fanantenana aho satria simba ilay entana.",mg,negatif
-"Nandefa sary vaovao tao amin'ny kaontiko aho androany.",mg,neutre
-"Rahampitso amin'ny folo maraina ny fivoriana.",mg,neutre
-"Misy entana telo ao anatin'ilay fonosana.",mg,neutre
-
-"Je suis ravi du résultat, exactement ce que j'espérais.",fr,positif
-"Cette chanson me met toujours de bonne humeur.",fr,positif
-"Grâce à cette mise à jour, tout fonctionne mieux.",fr,positif
-"Le vendeur était désagréable et refusait de m'aider.",fr,negatif
-"Je n'arrive plus à accéder à mon compte, c'est frustrant.",fr,negatif
-"Cette expérience a été une véritable perte de temps.",fr,negatif
-"J'ai reçu un message de mon collègue ce matin.",fr,neutre
-"Le prochain événement aura lieu dans notre ville.",fr,neutre
-"J'utilise cette plateforme depuis plusieurs mois.",fr,neutre
-"I am delighted with the final result.",en,positif
-"Your advice helped me solve the problem.",en,positif
-"I had a wonderful time with my friends.",en,positif
-"The update made the application slower and unstable.",en,negatif
-"I waited for hours and nobody helped me.",en,negatif
-"This is the most disappointing experience I have had.",en,negatif
-"I received an email from my manager this morning.",en,neutre
-"The event will take place next Saturday.",en,neutre
-"I have been using this website for several months.",en,neutre
-"Tena faly aho fa nahomby ny ezaka nataoko.",mg,positif
-"Mahafinaritra ahy ny miresaka amin'ny namako.",mg,positif
-"Tsara lavitra noho ny teo aloha ny vokatra.",mg,positif
-"Tsy afa-po tamin'ny fomba nitondrana ahy aho.",mg,negatif
-"Mampalahelo fa tsy mandeha ilay solosaina.",mg,negatif
-"Leo ny miandry aho fa mbola tsy tonga ny valiny.",mg,negatif
-"Niresaka tamin'ny namako tamin'ny alatsinainy aho.",mg,neutre
-"Handeha any an-tanàna izahay rahampitso.",mg,neutre
-"Misy fivoriana hatao amin'ny tolakandro.",mg,neutre
+Je suis très satisfait de ce produit.,fr,positif
+ce produit a dépassé toutes mes attentes.,fr,positif
+J'apprécie vraiment la qualité de ce produit.,fr,positif
+Mon expérience avec ce produit est excellente.,fr,positif
+ce produit fonctionne parfaitement depuis le début.,fr,positif
+Je recommande volontiers ce produit.,fr,positif
+"Grâce à ce produit, tout est devenu plus simple.",fr,positif
+La qualité de ce produit est remarquable.,fr,positif
+Je suis heureux d'avoir choisi ce produit.,fr,positif
+ce produit mérite vraiment des compliments.,fr,positif
+Je suis très satisfait de ce service.,fr,positif
+ce service a dépassé toutes mes attentes.,fr,positif
+J'apprécie vraiment la qualité de ce service.,fr,positif
+Mon expérience avec ce service est excellente.,fr,positif
+ce service fonctionne parfaitement depuis le début.,fr,positif
+Je recommande volontiers ce service.,fr,positif
+"Grâce à ce service, tout est devenu plus simple.",fr,positif
+La qualité de ce service est remarquable.,fr,positif
+Je suis heureux d'avoir choisi ce service.,fr,positif
+ce service mérite vraiment des compliments.,fr,positif
+Je suis très satisfait de cette application.,fr,positif
+cette application a dépassé toutes mes attentes.,fr,positif
+J'apprécie vraiment la qualité de cette application.,fr,positif
+Mon expérience avec cette application est excellente.,fr,positif
+cette application fonctionne parfaitement depuis le début.,fr,positif
+Je recommande volontiers cette application.,fr,positif
+"Grâce à cette application, tout est devenu plus simple.",fr,positif
+La qualité de cette application est remarquable.,fr,positif
+Je suis heureux d'avoir choisi cette application.,fr,positif
+cette application mérite vraiment des compliments.,fr,positif
+Je suis très satisfait de la livraison.,fr,positif
+la livraison a dépassé toutes mes attentes.,fr,positif
+J'apprécie vraiment la qualité de la livraison.,fr,positif
+Mon expérience avec la livraison est excellente.,fr,positif
+la livraison fonctionne parfaitement depuis le début.,fr,positif
+Je recommande volontiers la livraison.,fr,positif
+"Grâce à la livraison, tout est devenu plus simple.",fr,positif
+La qualité de la livraison est remarquable.,fr,positif
+Je suis heureux d'avoir choisi la livraison.,fr,positif
+la livraison mérite vraiment des compliments.,fr,positif
+Je suis très satisfait de le support client.,fr,positif
+le support client a dépassé toutes mes attentes.,fr,positif
+J'apprécie vraiment la qualité de le support client.,fr,positif
+Mon expérience avec le support client est excellente.,fr,positif
+le support client fonctionne parfaitement depuis le début.,fr,positif
+Je recommande volontiers le support client.,fr,positif
+"Grâce à le support client, tout est devenu plus simple.",fr,positif
+La qualité de le support client est remarquable.,fr,positif
+Je suis heureux d'avoir choisi le support client.,fr,positif
+le support client mérite vraiment des compliments.,fr,positif
+Je suis très déçu par ce produit.,fr,negatif
+ce produit n'a pas répondu à mes attentes.,fr,negatif
+La qualité de ce produit est vraiment mauvaise.,fr,negatif
+Mon expérience avec ce produit est désagréable.,fr,negatif
+ce produit fonctionne très mal depuis le début.,fr,negatif
+Je ne recommande pas ce produit.,fr,negatif
+"À cause de ce produit, j'ai perdu beaucoup de temps.",fr,negatif
+Le résultat de ce produit est décevant.,fr,negatif
+Je regrette d'avoir choisi ce produit.,fr,negatif
+ce produit mérite beaucoup de critiques.,fr,negatif
+Je suis très déçu par ce service.,fr,negatif
+ce service n'a pas répondu à mes attentes.,fr,negatif
+La qualité de ce service est vraiment mauvaise.,fr,negatif
+Mon expérience avec ce service est désagréable.,fr,negatif
+ce service fonctionne très mal depuis le début.,fr,negatif
+Je ne recommande pas ce service.,fr,negatif
+"À cause de ce service, j'ai perdu beaucoup de temps.",fr,negatif
+Le résultat de ce service est décevant.,fr,negatif
+Je regrette d'avoir choisi ce service.,fr,negatif
+ce service mérite beaucoup de critiques.,fr,negatif
+Je suis très déçu par cette application.,fr,negatif
+cette application n'a pas répondu à mes attentes.,fr,negatif
+La qualité de cette application est vraiment mauvaise.,fr,negatif
+Mon expérience avec cette application est désagréable.,fr,negatif
+cette application fonctionne très mal depuis le début.,fr,negatif
+Je ne recommande pas cette application.,fr,negatif
+"À cause de cette application, j'ai perdu beaucoup de temps.",fr,negatif
+Le résultat de cette application est décevant.,fr,negatif
+Je regrette d'avoir choisi cette application.,fr,negatif
+cette application mérite beaucoup de critiques.,fr,negatif
+Je suis très déçu par la livraison.,fr,negatif
+la livraison n'a pas répondu à mes attentes.,fr,negatif
+La qualité de la livraison est vraiment mauvaise.,fr,negatif
+Mon expérience avec la livraison est désagréable.,fr,negatif
+la livraison fonctionne très mal depuis le début.,fr,negatif
+Je ne recommande pas la livraison.,fr,negatif
+"À cause de la livraison, j'ai perdu beaucoup de temps.",fr,negatif
+Le résultat de la livraison est décevant.,fr,negatif
+Je regrette d'avoir choisi la livraison.,fr,negatif
+la livraison mérite beaucoup de critiques.,fr,negatif
+Je suis très déçu par le support client.,fr,negatif
+le support client n'a pas répondu à mes attentes.,fr,negatif
+La qualité de le support client est vraiment mauvaise.,fr,negatif
+Mon expérience avec le support client est désagréable.,fr,negatif
+le support client fonctionne très mal depuis le début.,fr,negatif
+Je ne recommande pas le support client.,fr,negatif
+"À cause de le support client, j'ai perdu beaucoup de temps.",fr,negatif
+Le résultat de le support client est décevant.,fr,negatif
+Je regrette d'avoir choisi le support client.,fr,negatif
+le support client mérite beaucoup de critiques.,fr,negatif
+J'ai utilisé ce produit aujourd'hui.,fr,neutre
+Je viens de découvrir ce produit.,fr,neutre
+ce produit est disponible depuis ce matin.,fr,neutre
+J'ai consulté les informations sur ce produit.,fr,neutre
+Mon compte affiche des informations concernant ce produit.,fr,neutre
+Je dois encore essayer ce produit.,fr,neutre
+J'ai reçu un message au sujet de ce produit.,fr,neutre
+ce produit fait partie des options proposées.,fr,neutre
+Je vais comparer ce produit avec une autre solution.,fr,neutre
+J'ai noté le nom de ce produit.,fr,neutre
+J'ai utilisé ce service aujourd'hui.,fr,neutre
+Je viens de découvrir ce service.,fr,neutre
+ce service est disponible depuis ce matin.,fr,neutre
+J'ai consulté les informations sur ce service.,fr,neutre
+Mon compte affiche des informations concernant ce service.,fr,neutre
+Je dois encore essayer ce service.,fr,neutre
+J'ai reçu un message au sujet de ce service.,fr,neutre
+ce service fait partie des options proposées.,fr,neutre
+Je vais comparer ce service avec une autre solution.,fr,neutre
+J'ai noté le nom de ce service.,fr,neutre
+J'ai utilisé cette application aujourd'hui.,fr,neutre
+Je viens de découvrir cette application.,fr,neutre
+cette application est disponible depuis ce matin.,fr,neutre
+J'ai consulté les informations sur cette application.,fr,neutre
+Mon compte affiche des informations concernant cette application.,fr,neutre
+Je dois encore essayer cette application.,fr,neutre
+J'ai reçu un message au sujet de cette application.,fr,neutre
+cette application fait partie des options proposées.,fr,neutre
+Je vais comparer cette application avec une autre solution.,fr,neutre
+J'ai noté le nom de cette application.,fr,neutre
+J'ai utilisé la livraison aujourd'hui.,fr,neutre
+Je viens de découvrir la livraison.,fr,neutre
+la livraison est disponible depuis ce matin.,fr,neutre
+J'ai consulté les informations sur la livraison.,fr,neutre
+Mon compte affiche des informations concernant la livraison.,fr,neutre
+Je dois encore essayer la livraison.,fr,neutre
+J'ai reçu un message au sujet de la livraison.,fr,neutre
+la livraison fait partie des options proposées.,fr,neutre
+Je vais comparer la livraison avec une autre solution.,fr,neutre
+J'ai noté le nom de la livraison.,fr,neutre
+J'ai utilisé le support client aujourd'hui.,fr,neutre
+Je viens de découvrir le support client.,fr,neutre
+le support client est disponible depuis ce matin.,fr,neutre
+J'ai consulté les informations sur le support client.,fr,neutre
+Mon compte affiche des informations concernant le support client.,fr,neutre
+Je dois encore essayer le support client.,fr,neutre
+J'ai reçu un message au sujet de le support client.,fr,neutre
+le support client fait partie des options proposées.,fr,neutre
+Je vais comparer le support client avec une autre solution.,fr,neutre
+J'ai noté le nom de le support client.,fr,neutre
+I am very satisfied with this product.,en,positif
+this product exceeded all my expectations.,en,positif
+I really appreciate the quality of this product.,en,positif
+My experience with this product has been excellent.,en,positif
+this product has worked perfectly from the start.,en,positif
+I would gladly recommend this product.,en,positif
+"Thanks to this product, everything has become easier.",en,positif
+The quality of this product is impressive.,en,positif
+I am happy that I chose this product.,en,positif
+this product truly deserves praise.,en,positif
+I am very satisfied with this service.,en,positif
+this service exceeded all my expectations.,en,positif
+I really appreciate the quality of this service.,en,positif
+My experience with this service has been excellent.,en,positif
+this service has worked perfectly from the start.,en,positif
+I would gladly recommend this service.,en,positif
+"Thanks to this service, everything has become easier.",en,positif
+The quality of this service is impressive.,en,positif
+I am happy that I chose this service.,en,positif
+this service truly deserves praise.,en,positif
+I am very satisfied with this app.,en,positif
+this app exceeded all my expectations.,en,positif
+I really appreciate the quality of this app.,en,positif
+My experience with this app has been excellent.,en,positif
+this app has worked perfectly from the start.,en,positif
+I would gladly recommend this app.,en,positif
+"Thanks to this app, everything has become easier.",en,positif
+The quality of this app is impressive.,en,positif
+I am happy that I chose this app.,en,positif
+this app truly deserves praise.,en,positif
+I am very satisfied with the delivery.,en,positif
+the delivery exceeded all my expectations.,en,positif
+I really appreciate the quality of the delivery.,en,positif
+My experience with the delivery has been excellent.,en,positif
+the delivery has worked perfectly from the start.,en,positif
+I would gladly recommend the delivery.,en,positif
+"Thanks to the delivery, everything has become easier.",en,positif
+The quality of the delivery is impressive.,en,positif
+I am happy that I chose the delivery.,en,positif
+the delivery truly deserves praise.,en,positif
+I am very satisfied with customer support.,en,positif
+customer support exceeded all my expectations.,en,positif
+I really appreciate the quality of customer support.,en,positif
+My experience with customer support has been excellent.,en,positif
+customer support has worked perfectly from the start.,en,positif
+I would gladly recommend customer support.,en,positif
+"Thanks to customer support, everything has become easier.",en,positif
+The quality of customer support is impressive.,en,positif
+I am happy that I chose customer support.,en,positif
+customer support truly deserves praise.,en,positif
+I am very disappointed with this product.,en,negatif
+this product did not meet my expectations.,en,negatif
+The quality of this product is really poor.,en,negatif
+My experience with this product has been unpleasant.,en,negatif
+this product has worked very badly from the start.,en,negatif
+I would not recommend this product.,en,negatif
+"Because of this product, I wasted a lot of time.",en,negatif
+The result from this product is disappointing.,en,negatif
+I regret choosing this product.,en,negatif
+this product deserves serious criticism.,en,negatif
+I am very disappointed with this service.,en,negatif
+this service did not meet my expectations.,en,negatif
+The quality of this service is really poor.,en,negatif
+My experience with this service has been unpleasant.,en,negatif
+this service has worked very badly from the start.,en,negatif
+I would not recommend this service.,en,negatif
+"Because of this service, I wasted a lot of time.",en,negatif
+The result from this service is disappointing.,en,negatif
+I regret choosing this service.,en,negatif
+this service deserves serious criticism.,en,negatif
+I am very disappointed with this app.,en,negatif
+this app did not meet my expectations.,en,negatif
+The quality of this app is really poor.,en,negatif
+My experience with this app has been unpleasant.,en,negatif
+this app has worked very badly from the start.,en,negatif
+I would not recommend this app.,en,negatif
+"Because of this app, I wasted a lot of time.",en,negatif
+The result from this app is disappointing.,en,negatif
+I regret choosing this app.,en,negatif
+this app deserves serious criticism.,en,negatif
+I am very disappointed with the delivery.,en,negatif
+the delivery did not meet my expectations.,en,negatif
+The quality of the delivery is really poor.,en,negatif
+My experience with the delivery has been unpleasant.,en,negatif
+the delivery has worked very badly from the start.,en,negatif
+I would not recommend the delivery.,en,negatif
+"Because of the delivery, I wasted a lot of time.",en,negatif
+The result from the delivery is disappointing.,en,negatif
+I regret choosing the delivery.,en,negatif
+the delivery deserves serious criticism.,en,negatif
+I am very disappointed with customer support.,en,negatif
+customer support did not meet my expectations.,en,negatif
+The quality of customer support is really poor.,en,negatif
+My experience with customer support has been unpleasant.,en,negatif
+customer support has worked very badly from the start.,en,negatif
+I would not recommend customer support.,en,negatif
+"Because of customer support, I wasted a lot of time.",en,negatif
+The result from customer support is disappointing.,en,negatif
+I regret choosing customer support.,en,negatif
+customer support deserves serious criticism.,en,negatif
+I used this product today.,en,neutre
+I have just discovered this product.,en,neutre
+this product has been available since this morning.,en,neutre
+I checked the information about this product.,en,neutre
+My account displays information about this product.,en,neutre
+I still need to try this product.,en,neutre
+I received a message about this product.,en,neutre
+this product is one of the available options.,en,neutre
+I will compare this product with another solution.,en,neutre
+I wrote down the name of this product.,en,neutre
+I used this service today.,en,neutre
+I have just discovered this service.,en,neutre
+this service has been available since this morning.,en,neutre
+I checked the information about this service.,en,neutre
+My account displays information about this service.,en,neutre
+I still need to try this service.,en,neutre
+I received a message about this service.,en,neutre
+this service is one of the available options.,en,neutre
+I will compare this service with another solution.,en,neutre
+I wrote down the name of this service.,en,neutre
+I used this app today.,en,neutre
+I have just discovered this app.,en,neutre
+this app has been available since this morning.,en,neutre
+I checked the information about this app.,en,neutre
+My account displays information about this app.,en,neutre
+I still need to try this app.,en,neutre
+I received a message about this app.,en,neutre
+this app is one of the available options.,en,neutre
+I will compare this app with another solution.,en,neutre
+I wrote down the name of this app.,en,neutre
+I used the delivery today.,en,neutre
+I have just discovered the delivery.,en,neutre
+the delivery has been available since this morning.,en,neutre
+I checked the information about the delivery.,en,neutre
+My account displays information about the delivery.,en,neutre
+I still need to try the delivery.,en,neutre
+I received a message about the delivery.,en,neutre
+the delivery is one of the available options.,en,neutre
+I will compare the delivery with another solution.,en,neutre
+I wrote down the name of the delivery.,en,neutre
+I used customer support today.,en,neutre
+I have just discovered customer support.,en,neutre
+customer support has been available since this morning.,en,neutre
+I checked the information about customer support.,en,neutre
+My account displays information about customer support.,en,neutre
+I still need to try customer support.,en,neutre
+I received a message about customer support.,en,neutre
+customer support is one of the available options.,en,neutre
+I will compare customer support with another solution.,en,neutre
+I wrote down the name of customer support.,en,neutre
+Faly dia faly aho amin'ny ity vokatra ity.,mg,positif
+Nihoatra noho ny nantenaiko ny ity vokatra ity.,mg,positif
+Tena tiako ny kalitaon'ny ity vokatra ity.,mg,positif
+Tsara dia tsara ny zavatra niainako tamin'ny ity vokatra ity.,mg,positif
+Mandeha tsara hatramin'ny voalohany ny ity vokatra ity.,mg,positif
+Manoro hevitra ny hafa hampiasa ity vokatra ity aho.,mg,positif
+Manamora ny asa rehetra ny ity vokatra ity.,mg,positif
+Mahavariana ny kalitaon'ny ity vokatra ity.,mg,positif
+Faly aho fa nisafidy ny ity vokatra ity.,mg,positif
+Mendrika dera tokoa ny ity vokatra ity.,mg,positif
+Faly dia faly aho amin'ny ity tolotra ity.,mg,positif
+Nihoatra noho ny nantenaiko ny ity tolotra ity.,mg,positif
+Tena tiako ny kalitaon'ny ity tolotra ity.,mg,positif
+Tsara dia tsara ny zavatra niainako tamin'ny ity tolotra ity.,mg,positif
+Mandeha tsara hatramin'ny voalohany ny ity tolotra ity.,mg,positif
+Manoro hevitra ny hafa hampiasa ity tolotra ity aho.,mg,positif
+Manamora ny asa rehetra ny ity tolotra ity.,mg,positif
+Mahavariana ny kalitaon'ny ity tolotra ity.,mg,positif
+Faly aho fa nisafidy ny ity tolotra ity.,mg,positif
+Mendrika dera tokoa ny ity tolotra ity.,mg,positif
+Faly dia faly aho amin'ny ity rindranasa ity.,mg,positif
+Nihoatra noho ny nantenaiko ny ity rindranasa ity.,mg,positif
+Tena tiako ny kalitaon'ny ity rindranasa ity.,mg,positif
+Tsara dia tsara ny zavatra niainako tamin'ny ity rindranasa ity.,mg,positif
+Mandeha tsara hatramin'ny voalohany ny ity rindranasa ity.,mg,positif
+Manoro hevitra ny hafa hampiasa ity rindranasa ity aho.,mg,positif
+Manamora ny asa rehetra ny ity rindranasa ity.,mg,positif
+Mahavariana ny kalitaon'ny ity rindranasa ity.,mg,positif
+Faly aho fa nisafidy ny ity rindranasa ity.,mg,positif
+Mendrika dera tokoa ny ity rindranasa ity.,mg,positif
+Faly dia faly aho amin'ny ny fanaterana.,mg,positif
+Nihoatra noho ny nantenaiko ny ny fanaterana.,mg,positif
+Tena tiako ny kalitaon'ny ny fanaterana.,mg,positif
+Tsara dia tsara ny zavatra niainako tamin'ny ny fanaterana.,mg,positif
+Mandeha tsara hatramin'ny voalohany ny ny fanaterana.,mg,positif
+Manoro hevitra ny hafa hampiasa ny fanaterana aho.,mg,positif
+Manamora ny asa rehetra ny ny fanaterana.,mg,positif
+Mahavariana ny kalitaon'ny ny fanaterana.,mg,positif
+Faly aho fa nisafidy ny ny fanaterana.,mg,positif
+Mendrika dera tokoa ny ny fanaterana.,mg,positif
+Faly dia faly aho amin'ny ny fanohanana ny mpanjifa.,mg,positif
+Nihoatra noho ny nantenaiko ny ny fanohanana ny mpanjifa.,mg,positif
+Tena tiako ny kalitaon'ny ny fanohanana ny mpanjifa.,mg,positif
+Tsara dia tsara ny zavatra niainako tamin'ny ny fanohanana ny mpanjifa.,mg,positif
+Mandeha tsara hatramin'ny voalohany ny ny fanohanana ny mpanjifa.,mg,positif
+Manoro hevitra ny hafa hampiasa ny fanohanana ny mpanjifa aho.,mg,positif
+Manamora ny asa rehetra ny ny fanohanana ny mpanjifa.,mg,positif
+Mahavariana ny kalitaon'ny ny fanohanana ny mpanjifa.,mg,positif
+Faly aho fa nisafidy ny ny fanohanana ny mpanjifa.,mg,positif
+Mendrika dera tokoa ny ny fanohanana ny mpanjifa.,mg,positif
+Tena diso fanantenana tamin'ny ity vokatra ity aho.,mg,negatif
+Tsy nahafeno ny zavatra nantenaiko ny ity vokatra ity.,mg,negatif
+Ratsy dia ratsy ny kalitaon'ny ity vokatra ity.,mg,negatif
+Tsy nahafinaritra ny zavatra niainako tamin'ny ity vokatra ity.,mg,negatif
+Tsy mandeha tsara mihitsy ny ity vokatra ity.,mg,negatif
+Tsy manoro hevitra ny hafa hampiasa ity vokatra ity aho.,mg,negatif
+Noho ny ity vokatra ity dia very fotoana betsaka aho.,mg,negatif
+Nandiso fanantenana ahy ny vokatra azo tamin'ny ity vokatra ity.,mg,negatif
+Manenina aho fa nisafidy ny ity vokatra ity.,mg,negatif
+Maro ny zavatra tokony hatsaraina amin'ny ity vokatra ity.,mg,negatif
+Tena diso fanantenana tamin'ny ity tolotra ity aho.,mg,negatif
+Tsy nahafeno ny zavatra nantenaiko ny ity tolotra ity.,mg,negatif
+Ratsy dia ratsy ny kalitaon'ny ity tolotra ity.,mg,negatif
+Tsy nahafinaritra ny zavatra niainako tamin'ny ity tolotra ity.,mg,negatif
+Tsy mandeha tsara mihitsy ny ity tolotra ity.,mg,negatif
+Tsy manoro hevitra ny hafa hampiasa ity tolotra ity aho.,mg,negatif
+Noho ny ity tolotra ity dia very fotoana betsaka aho.,mg,negatif
+Nandiso fanantenana ahy ny vokatra azo tamin'ny ity tolotra ity.,mg,negatif
+Manenina aho fa nisafidy ny ity tolotra ity.,mg,negatif
+Maro ny zavatra tokony hatsaraina amin'ny ity tolotra ity.,mg,negatif
+Tena diso fanantenana tamin'ny ity rindranasa ity aho.,mg,negatif
+Tsy nahafeno ny zavatra nantenaiko ny ity rindranasa ity.,mg,negatif
+Ratsy dia ratsy ny kalitaon'ny ity rindranasa ity.,mg,negatif
+Tsy nahafinaritra ny zavatra niainako tamin'ny ity rindranasa ity.,mg,negatif
+Tsy mandeha tsara mihitsy ny ity rindranasa ity.,mg,negatif
+Tsy manoro hevitra ny hafa hampiasa ity rindranasa ity aho.,mg,negatif
+Noho ny ity rindranasa ity dia very fotoana betsaka aho.,mg,negatif
+Nandiso fanantenana ahy ny vokatra azo tamin'ny ity rindranasa ity.,mg,negatif
+Manenina aho fa nisafidy ny ity rindranasa ity.,mg,negatif
+Maro ny zavatra tokony hatsaraina amin'ny ity rindranasa ity.,mg,negatif
+Tena diso fanantenana tamin'ny ny fanaterana aho.,mg,negatif
+Tsy nahafeno ny zavatra nantenaiko ny ny fanaterana.,mg,negatif
+Ratsy dia ratsy ny kalitaon'ny ny fanaterana.,mg,negatif
+Tsy nahafinaritra ny zavatra niainako tamin'ny ny fanaterana.,mg,negatif
+Tsy mandeha tsara mihitsy ny ny fanaterana.,mg,negatif
+Tsy manoro hevitra ny hafa hampiasa ny fanaterana aho.,mg,negatif
+Noho ny ny fanaterana dia very fotoana betsaka aho.,mg,negatif
+Nandiso fanantenana ahy ny vokatra azo tamin'ny ny fanaterana.,mg,negatif
+Manenina aho fa nisafidy ny ny fanaterana.,mg,negatif
+Maro ny zavatra tokony hatsaraina amin'ny ny fanaterana.,mg,negatif
+Tena diso fanantenana tamin'ny ny fanohanana ny mpanjifa aho.,mg,negatif
+Tsy nahafeno ny zavatra nantenaiko ny ny fanohanana ny mpanjifa.,mg,negatif
+Ratsy dia ratsy ny kalitaon'ny ny fanohanana ny mpanjifa.,mg,negatif
+Tsy nahafinaritra ny zavatra niainako tamin'ny ny fanohanana ny mpanjifa.,mg,negatif
+Tsy mandeha tsara mihitsy ny ny fanohanana ny mpanjifa.,mg,negatif
+Tsy manoro hevitra ny hafa hampiasa ny fanohanana ny mpanjifa aho.,mg,negatif
+Noho ny ny fanohanana ny mpanjifa dia very fotoana betsaka aho.,mg,negatif
+Nandiso fanantenana ahy ny vokatra azo tamin'ny ny fanohanana ny mpanjifa.,mg,negatif
+Manenina aho fa nisafidy ny ny fanohanana ny mpanjifa.,mg,negatif
+Maro ny zavatra tokony hatsaraina amin'ny ny fanohanana ny mpanjifa.,mg,negatif
+Nampiasa ny ity vokatra ity aho androany.,mg,neutre
+Vao nahafantatra ny fisian'ny ity vokatra ity aho.,mg,neutre
+Efa azo ampiasaina nanomboka androany maraina ny ity vokatra ity.,mg,neutre
+Nijery ny mombamomba ny ity vokatra ity aho.,mg,neutre
+Misy fampahalalana momba ny ity vokatra ity ao amin'ny kaontiko.,mg,neutre
+Mbola mila manandrana ny ity vokatra ity aho.,mg,neutre
+Nahazo hafatra momba ny ity vokatra ity aho.,mg,neutre
+Anisan'ny safidy azo isafidianana ny ity vokatra ity.,mg,neutre
+Hampitaha ny ity vokatra ity amin'ny vahaolana hafa aho.,mg,neutre
+Nosoratako ny anaran'ny ity vokatra ity.,mg,neutre
+Nampiasa ny ity tolotra ity aho androany.,mg,neutre
+Vao nahafantatra ny fisian'ny ity tolotra ity aho.,mg,neutre
+Efa azo ampiasaina nanomboka androany maraina ny ity tolotra ity.,mg,neutre
+Nijery ny mombamomba ny ity tolotra ity aho.,mg,neutre
+Misy fampahalalana momba ny ity tolotra ity ao amin'ny kaontiko.,mg,neutre
+Mbola mila manandrana ny ity tolotra ity aho.,mg,neutre
+Nahazo hafatra momba ny ity tolotra ity aho.,mg,neutre
+Anisan'ny safidy azo isafidianana ny ity tolotra ity.,mg,neutre
+Hampitaha ny ity tolotra ity amin'ny vahaolana hafa aho.,mg,neutre
+Nosoratako ny anaran'ny ity tolotra ity.,mg,neutre
+Nampiasa ny ity rindranasa ity aho androany.,mg,neutre
+Vao nahafantatra ny fisian'ny ity rindranasa ity aho.,mg,neutre
+Efa azo ampiasaina nanomboka androany maraina ny ity rindranasa ity.,mg,neutre
+Nijery ny mombamomba ny ity rindranasa ity aho.,mg,neutre
+Misy fampahalalana momba ny ity rindranasa ity ao amin'ny kaontiko.,mg,neutre
+Mbola mila manandrana ny ity rindranasa ity aho.,mg,neutre
+Nahazo hafatra momba ny ity rindranasa ity aho.,mg,neutre
+Anisan'ny safidy azo isafidianana ny ity rindranasa ity.,mg,neutre
+Hampitaha ny ity rindranasa ity amin'ny vahaolana hafa aho.,mg,neutre
+Nosoratako ny anaran'ny ity rindranasa ity.,mg,neutre
+Nampiasa ny ny fanaterana aho androany.,mg,neutre
+Vao nahafantatra ny fisian'ny ny fanaterana aho.,mg,neutre
+Efa azo ampiasaina nanomboka androany maraina ny ny fanaterana.,mg,neutre
+Nijery ny mombamomba ny ny fanaterana aho.,mg,neutre
+Misy fampahalalana momba ny ny fanaterana ao amin'ny kaontiko.,mg,neutre
+Mbola mila manandrana ny ny fanaterana aho.,mg,neutre
+Nahazo hafatra momba ny ny fanaterana aho.,mg,neutre
+Anisan'ny safidy azo isafidianana ny ny fanaterana.,mg,neutre
+Hampitaha ny ny fanaterana amin'ny vahaolana hafa aho.,mg,neutre
+Nosoratako ny anaran'ny ny fanaterana.,mg,neutre
+Nampiasa ny ny fanohanana ny mpanjifa aho androany.,mg,neutre
+Vao nahafantatra ny fisian'ny ny fanohanana ny mpanjifa aho.,mg,neutre
+Efa azo ampiasaina nanomboka androany maraina ny ny fanohanana ny mpanjifa.,mg,neutre
+Nijery ny mombamomba ny ny fanohanana ny mpanjifa aho.,mg,neutre
+Misy fampahalalana momba ny ny fanohanana ny mpanjifa ao amin'ny kaontiko.,mg,neutre
+Mbola mila manandrana ny ny fanohanana ny mpanjifa aho.,mg,neutre
+Nahazo hafatra momba ny ny fanohanana ny mpanjifa aho.,mg,neutre
+Anisan'ny safidy azo isafidianana ny ny fanohanana ny mpanjifa.,mg,neutre
+Hampitaha ny ny fanohanana ny mpanjifa amin'ny vahaolana hafa aho.,mg,neutre
+Nosoratako ny anaran'ny ny fanohanana ny mpanjifa.,mg,neutre
