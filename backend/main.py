@@ -15,7 +15,9 @@ from backend.database import (
 )
 
 
+# ==========================================
 # CONFIGURATION
+# ==========================================
 
 PROJECT_DIR = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +32,9 @@ MODEL_PATH = os.path.join(
 LANGUAGES = ("fr", "en", "mg")
 
 
+# ==========================================
 # CHARGEMENT DU MODELE
+# ==========================================
 
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(
@@ -40,7 +44,9 @@ if not os.path.exists(MODEL_PATH):
 model = joblib.load(MODEL_PATH)
 
 
+# ==========================================
 # APPLICATION FASTAPI
+# ==========================================
 
 app = FastAPI(
     title="SentimentAI API",
@@ -57,21 +63,27 @@ app.add_middleware(
 )
 
 
+# ==========================================
 # INITIALISATION DE LA BASE DE DONNEES
+# ==========================================
 
 @app.on_event("startup")
 def startup_event():
     initialize_database()
 
 
+# ==========================================
 # FORMAT DES DONNEES
+# ==========================================
 
 class PredictionRequest(BaseModel):
     text: str = Field(min_length=2, max_length=5000)
     language: str
 
 
+# ==========================================
 # FONCTIONS UTILITAIRES
+# ==========================================
 
 def normalize_language(language: str) -> str:
     """Normalise le code de langue reçu par l'API."""
@@ -89,7 +101,48 @@ def format_probabilities(probabilities):
     }
 
 
+# ==========================================
+# EXPLICATION MOT PAR MOT
+# ==========================================
+
+def expliquer(text, language):
+    """Mesure la variation du score après suppression de chaque mot."""
+
+    mots = text.split()[:100]
+
+    if len(mots) < 2:
+        return []
+
+    phrases = (
+        [mots]
+        + [
+            mots[:i] + mots[i + 1:]
+            for i in range(len(mots))
+        ]
+    )
+
+    variantes = [
+        " ".join(phrase) + f" [LANG_{language}]"
+        for phrase in phrases
+    ]
+
+    probas = model.predict_proba(variantes)
+    classe = probas[0].argmax()
+
+    return [
+        {
+            "word": mot,
+            "impact": float(
+                probas[0][classe] - probas[i + 1][classe]
+            )
+        }
+        for i, mot in enumerate(mots)
+    ]
+
+
+# ==========================================
 # ROUTES PRINCIPALES
+# ==========================================
 
 @app.get("/")
 def home():
@@ -134,7 +187,9 @@ def health():
         }
 
 
+# ==========================================
 # ANALYSE DE SENTIMENT
+# ==========================================
 
 @app.post("/predict")
 def predict(request: PredictionRequest):
@@ -168,6 +223,10 @@ def predict(request: PredictionRequest):
             2
         )
 
+        # Explication de la prédiction mot par mot
+        explanation = expliquer(text, language)
+
+        # Enregistrement automatique de l'analyse
         analysis_id = save_analysis(
             text=text,
             language=language,
@@ -181,6 +240,7 @@ def predict(request: PredictionRequest):
             "language": language,
             "sentiment": str(prediction),
             "confidence": confidence,
+            "explanation": explanation,
             "probabilities": format_probabilities(probabilities)
         }
 
@@ -191,7 +251,9 @@ def predict(request: PredictionRequest):
         )
 
 
+# ==========================================
 # HISTORIQUE DES ANALYSES
+# ==========================================
 
 @app.get("/history")
 def history(limit: int = 100):
@@ -210,7 +272,9 @@ def history(limit: int = 100):
     }
 
 
+# ==========================================
 # SUPPRIMER UNE ANALYSE
+# ==========================================
 
 @app.delete("/history/{analysis_id}")
 def remove_analysis(analysis_id: int):
