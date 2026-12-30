@@ -14,9 +14,9 @@ from backend.database import (
     get_connection
 )
 
-# ==========================================
+
 # CONFIGURATION
-# ==========================================
+
 
 PROJECT_DIR = os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))
@@ -30,9 +30,9 @@ MODEL_PATH = os.path.join(
 
 LANGUAGES = ["fr", "en", "mg"]
 
-# ==========================================
+
 # CHARGEMENT DU MODELE
-# ==========================================
+
 
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(
@@ -41,9 +41,9 @@ if not os.path.exists(MODEL_PATH):
 
 model = joblib.load(MODEL_PATH)
 
-# ==========================================
+
 # APPLICATION FASTAPI
-# ==========================================
+
 
 app = FastAPI(
     title="SentimentAI API",
@@ -59,27 +59,26 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ==========================================
 # INITIALISATION DE LA BASE DE DONNEES
-# ==========================================
+
 
 @app.on_event("startup")
 def startup_event():
     initialize_database()
 
 
-# ==========================================
+
 # FORMAT DES DONNEES
-# ==========================================
+
 
 class PredictionRequest(BaseModel):
     text: str = Field(min_length=2, max_length=5000)
     language: str
 
 
-# ==========================================
+
 # ROUTES PRINCIPALES
-# ==========================================
+
 
 @app.get("/")
 def home():
@@ -125,9 +124,9 @@ def health():
         }
 
 
-# ==========================================
+
 # ANALYSE DE SENTIMENT
-# ==========================================
+
 
 @app.post("/predict")
 def predict(request: PredictionRequest):
@@ -190,9 +189,9 @@ def predict(request: PredictionRequest):
         )
 
 
-# ==========================================
+
 # HISTORIQUE DES ANALYSES
-# ==========================================
+
 
 @app.get("/history")
 def history(limit: int = 100):
@@ -209,9 +208,9 @@ def history(limit: int = 100):
     }
 
 
-# ==========================================
+
 # SUPPRIMER UNE ANALYSE
-# ==========================================
+
 
 @app.delete("/history/{analysis_id}")
 def remove_analysis(analysis_id: int):
