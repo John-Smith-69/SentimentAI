@@ -17,7 +17,7 @@ function toSentiment(label: string): Sentiment {
 }
 
 interface Row { id: number; text: string; language: Language; sentiment: string; confidence: number }
-interface Prediction extends Row { probabilities: Record<string, number> }
+interface Prediction extends Row { probabilities: Record<string, number>; explanation?: { word: string; impact: number }[] }
 interface HistoryRow extends Row { created_at: string }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -50,7 +50,7 @@ export async function analyze(text: string, language: Language): Promise<Analysi
   });
   const scores: Analysis['scores'] = {};
   for (const [label, value] of Object.entries(data.probabilities)) scores[toSentiment(label)] = value / 100;
-  return { ...toAnalysis(data, new Date().toISOString()), scores };
+  return { ...toAnalysis(data, new Date().toISOString()), scores, explanation: data.explanation };
 }
 
 export async function fetchHistory(): Promise<Analysis[]> {

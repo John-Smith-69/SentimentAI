@@ -11,6 +11,14 @@ export default function Home() {
       <Link className="primary" to="/analyze">Commencer une analyse</Link>
       <div className="langs">{Object.values(LANGS).map(l => <span key={l}>{l}</span>)}</div>
     </section>
+    <section className="card">
+      <h2>Comment ça marche</h2>
+      <ol className="howto">
+        <li><b>Choisissez la langue</b> de votre texte.</li>
+        <li><b>Écrivez ou collez</b> une phrase, un avis ou un commentaire.</li>
+        <li><b>Lancez l’analyse</b>, puis lisez le sentiment et son explication.</li>
+      </ol>
+    </section>
     <div className="grid three">{F.map(([t, d]) => <article className="card" key={t}><h3>{t}</h3><p className="muted">{d}</p></article>)}</div>
   </>;
 }
