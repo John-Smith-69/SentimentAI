@@ -188,6 +188,29 @@ def health():
 
 
 # ==========================================
+# EXPLICATION MOT PAR MOT
+# ==========================================
+
+def expliquer(text, language):
+    """Retire chaque mot et mesure la variation du score de la classe predite."""
+    mots = text.split()[:100]
+
+    if len(mots) < 2:
+        return []
+
+    phrases = [mots] + [mots[:i] + mots[i + 1:] for i in range(len(mots))]
+    variantes = [" ".join(p) + " [LANG_" + language + "]" for p in phrases]
+
+    probas = model.predict_proba(variantes)
+    classe = probas[0].argmax()
+
+    return [
+        {"word": mot, "impact": float(probas[0][classe] - probas[i + 1][classe])}
+        for i, mot in enumerate(mots)
+    ]
+
+
+# ==========================================
 # ANALYSE DE SENTIMENT
 # ==========================================
 
