@@ -14,6 +14,7 @@ from backend.database import (
     get_connection
 )
 
+
 # ==========================================
 # CONFIGURATION
 # ==========================================
@@ -28,7 +29,8 @@ MODEL_PATH = os.path.join(
     "model.pkl"
 )
 
-LANGUAGES = ["fr", "en", "mg"]
+LANGUAGES = ("fr", "en", "mg")
+
 
 # ==========================================
 # CHARGEMENT DU MODELE
@@ -40,6 +42,7 @@ if not os.path.exists(MODEL_PATH):
     )
 
 model = joblib.load(MODEL_PATH)
+
 
 # ==========================================
 # APPLICATION FASTAPI
@@ -59,6 +62,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # ==========================================
 # INITIALISATION DE LA BASE DE DONNEES
 # ==========================================
@@ -75,6 +79,65 @@ def startup_event():
 class PredictionRequest(BaseModel):
     text: str = Field(min_length=2, max_length=5000)
     language: str
+
+
+# ==========================================
+# FONCTIONS UTILITAIRES
+# ==========================================
+
+def normalize_language(language: str) -> str:
+    """Normalise le code de langue reçu par l'API."""
+    return language.strip().lower()
+
+
+def format_probabilities(probabilities):
+    """Convertit les probabilités du modèle en pourcentages."""
+    return {
+        str(label): round(float(probability) * 100, 2)
+        for label, probability in zip(
+            model.classes_,
+            probabilities
+        )
+    }
+
+
+# ==========================================
+# EXPLICATION MOT PAR MOT
+# ==========================================
+
+def expliquer(text, language):
+    """Mesure la variation du score après suppression de chaque mot."""
+
+    mots = text.split()[:100]
+
+    if len(mots) < 2:
+        return []
+
+    phrases = (
+        [mots]
+        + [
+            mots[:i] + mots[i + 1:]
+            for i in range(len(mots))
+        ]
+    )
+
+    variantes = [
+        " ".join(phrase) + f" [LANG_{language}]"
+        for phrase in phrases
+    ]
+
+    probas = model.predict_proba(variantes)
+    classe = probas[0].argmax()
+
+    return [
+        {
+            "word": mot,
+            "impact": float(
+                probas[0][classe] - probas[i + 1][classe]
+            )
+        }
+        for i, mot in enumerate(mots)
+    ]
 
 
 # ==========================================
@@ -115,7 +178,6 @@ def health():
         }
 
     except Exception as error:
-
         return {
             "status": "unhealthy",
             "model_loaded": True,
@@ -156,7 +218,7 @@ def expliquer(text, language):
 def predict(request: PredictionRequest):
 
     text = request.text.strip()
-    language = request.language.lower().strip()
+    language = normalize_language(request.language)
 
     if not text:
         raise HTTPException(
@@ -170,26 +232,29 @@ def predict(request: PredictionRequest):
             detail="Langue non prise en charge. Utilisez fr, en ou mg."
         )
 
-    formatted_text = text + " [LANG_" + language + "]"
+    formatted_text = f"{text} [LANG_{language}]"
 
     try:
-
         prediction = model.predict([formatted_text])[0]
 
         probabilities = model.predict_proba(
             [formatted_text]
         )[0]
 
-        confidence = float(max(probabilities)) * 100
+        confidence = round(
+            float(max(probabilities)) * 100,
+            2
+        )
 
+        # Explication de la prédiction mot par mot
         explanation = expliquer(text, language)
 
-        # Enregistrer automatiquement l'analyse
+        # Enregistrement automatique de l'analyse
         analysis_id = save_analysis(
             text=text,
             language=language,
             sentiment=str(prediction),
-            confidence=round(confidence, 2)
+            confidence=confidence
         )
 
         return {
@@ -197,19 +262,12 @@ def predict(request: PredictionRequest):
             "text": text,
             "language": language,
             "sentiment": str(prediction),
-            "confidence": round(confidence, 2),
+            "confidence": confidence,
             "explanation": explanation,
-            "probabilities": {
-                str(label): round(float(probability) * 100, 2)
-                for label, probability in zip(
-                    model.classes_,
-                    probabilities
-                )
-            }
+            "probabilities": format_probabilities(probabilities)
         }
 
     except Exception as error:
-
         raise HTTPException(
             status_code=500,
             detail=f"Erreur lors de la prediction : {str(error)}"
@@ -229,9 +287,11 @@ def history(limit: int = 100):
             detail="La limite doit etre comprise entre 1 et 500."
         )
 
+    analyses = get_analyses(limit)
+
     return {
-        "total": len(get_analyses(limit)),
-        "analyses": get_analyses(limit)
+        "total": len(analyses),
+        "analyses": analyses
     }
 
 
