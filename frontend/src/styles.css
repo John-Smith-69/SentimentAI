@@ -25,3 +25,20 @@ textarea{width:100%;margin:14px 0;padding:14px;background:var(--bg);border:1px s
 @media(max-width:900px){.two,.three{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){aside{display:none}.open aside{display:block;position:fixed;inset:0 auto 0 0;z-index:5}.open header{padding-left:256px}main{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.steps{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none;counter-reset:s;color:var(--muted)}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:8px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-weight:600}
+.steps .done::before{content:'✓';background:var(--accent);border-color:var(--accent);color:#fff}
+.steps .now{color:var(--fg);font-weight:600}.steps .now::before{border-color:var(--accent);animation:pulse 1.6s ease-out infinite}
+.howto li{margin:6px 0}.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.reveal h2{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}.spectrum div{animation:grow .8s ease-out}
+.waiting{text-align:center;padding:40px 0}.dots i{display:inline-block;width:12px;height:12px;margin:4px;border-radius:50%;background:var(--accent);animation:hop .9s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.why{border-top:1px solid var(--line);margin-top:18px}.words{display:flex;flex-wrap:wrap;gap:6px}
+.words span{padding:2px 8px;border-radius:6px;overflow-wrap:anywhere;animation:pop .4s backwards}.words .against{text-decoration:underline wavy}
+.primary,.tabs button{transition:transform .15s}.primary:not(:disabled):active,.tabs button:active{transform:scale(.95)}
+.toast{animation:pop .3s}
+@keyframes pulse{from{box-shadow:0 0 0 0 var(--accent)}to{box-shadow:0 0 0 10px transparent}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes grow{from{flex-grow:0}}@keyframes hop{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
