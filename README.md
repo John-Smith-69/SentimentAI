@@ -1,794 +1,554 @@
-\# SentimentAI — Analyse intelligente de sentiments multilingue
+SentimentAI — Analyse intelligente de sentiments multilingue
 
+<p align="center">   <strong>Une application d'intelligence artificielle pour analyser automatiquement les sentiments exprimés dans des textes en français, anglais et malgache.</strong> </p>
 
+<p align="center">   <img src="https://img.shields.io/badge/Python-3.12%2B-blue" />   <img src="https://img.shields.io/badge/React-Vite-61DAFB" />   <img src="https://img.shields.io/badge/FastAPI-API-009688" />   <img src="https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange" />   <img src="https://img.shields.io/badge/MLflow-Experiment%20Tracking-blueviolet" />   <img src="https://img.shields.io/badge/Docker-Containerization-2496ED" /> </p>
 
-\\<p align="center">   \\<strong>Une application d'intelligence artificielle pour analyser automatiquement les sentiments exprimés dans des textes en français, anglais et malgache.\\</strong> \\</p>
+1. Présentation du projet
 
-
-
-\\<p align="center">   \\<img src="\[https://img.shields.io/badge/Python-3.12%2B-blue](https://img.shields.io/badge/Python-3.12%2B-blue)" />   \\<img src="\[https://img.shields.io/badge/React-Vite-61DAFB](https://img.shields.io/badge/React-Vite-61DAFB)" />   \\<img src="\[https://img.shields.io/badge/FastAPI-API-009688](https://img.shields.io/badge/FastAPI-API-009688)" />   \\<img src="\[https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange)" />   \\<img src="\[https://img.shields.io/badge/MLflow-Experiment%20Tracking-blueviolet](https://img.shields.io/badge/MLflow-Experiment%20Tracking-blueviolet)" />   \\<img src="\[https://img.shields.io/badge/Docker-Containerization-2496ED](https://img.shields.io/badge/Docker-Containerization-2496ED)" /> \\</p>
-
-
-
-\## 1. Présentation du projet
-
-
-
-\*\*SentimentAI\*\* est une application web basée sur l'intelligence artificielle et le Machine Learning. Elle permet d'analyser automatiquement le sentiment d'un texte et de déterminer s'il est positif, négatif ou neutre.
-
-
+SentimentAI est une application web basée sur l'intelligence artificielle et le Machine Learning. Elle permet d'analyser automatiquement le sentiment d'un texte et de déterminer s'il est positif, négatif ou neutre.
 
 L'application prend en charge trois langues :
 
+🇫🇷 Français (FR)
 
+🇬🇧 Anglais (EN)
 
-\- 🇫🇷 Français (FR)
-
-\- 🇬🇧 Anglais (EN)
-
-\- 🇲🇬 Malagasy (MG)
-
-
+🇲🇬 Malagasy (MG)
 
 Le projet utilise un modèle de classification entraîné avec Scikit-learn, une API REST développée avec FastAPI et une interface utilisateur développée avec React.
 
-
-
-\## 2. Objectifs
-
-
+2. Objectifs
 
 Les principaux objectifs de SentimentAI sont :
 
+Automatiser l'analyse des sentiments.
 
+Reconnaître les sentiments positifs, négatifs et neutres.
 
-\- Automatiser l'analyse des sentiments.
+Prendre en charge trois langues.
 
-\- Reconnaître les sentiments positifs, négatifs et neutres.
+Fournir un score de confiance pour chaque prédiction.
 
-\- Prendre en charge trois langues.
+Enregistrer et consulter l'historique des analyses.
 
-\- Fournir un score de confiance pour chaque prédiction.
+Mettre en place un pipeline Machine Learning reproductible.
 
-\- Enregistrer et consulter l'historique des analyses.
+Surveiller l'évolution des données grâce au Data Drift Monitoring.
 
-\- Mettre en place un pipeline Machine Learning reproductible.
+3. Application en ligne
 
-\- Surveiller l'évolution des données grâce au Data Drift Monitoring.
+Application web :
 
+https://huggingface.co/spaces/Nandrianina20/SentimentAI
 
+Repository GitHub :
 
-\## 3. Application en ligne
+https://github.com/John-Smith-69/SentimentAI
 
+Documentation de l'API :
 
+https://sentimentai-api-ckpp.onrender.com/docs
 
-\*\*Application web :\*\*
+4. Fonctionnalités
 
+Fonctionnalité
 
+Description
 
-\[https://huggingface.co/spaces/Nandrianina20/SentimentAI](https://huggingface.co/spaces/Nandrianina20/SentimentAI)
+Analyse de sentiments
 
+Classification positive, négative ou neutre
 
+Multilingue
 
-\*\*Repository GitHub :\*\*
+Français, anglais et malgache
 
+Score de confiance
 
+Affichage de la confiance de prédiction
 
-\[https://github.com/John-Smith-69/SentimentAI](https://github.com/John-Smith-69/SentimentAI)
+Historique
 
+Conservation des analyses précédentes
 
+Statistiques
 
-\*\*Documentation de l'API :\*\*
+Visualisation des résultats
 
+API REST
 
+Communication entre frontend et modèle IA
 
-\[https://sentimentai-api-ckpp.onrender.com/docs](https://sentimentai-api-ckpp.onrender.com/docs)
+Monitoring
 
+Détection des changements de distribution des données
 
-
-\## 4. Fonctionnalités
-
-
-
-| Fonctionnalité        | Description                                           |
-
-| --------------------- | ----------------------------------------------------- |
-
-| Analyse de sentiments | Classification positive, négative ou neutre           |
-
-| Multilingue           | Français, anglais et malgache                         |
-
-| Score de confiance    | Affichage de la confiance de prédiction               |
-
-| Historique            | Conservation des analyses précédentes                 |
-
-| Statistiques          | Visualisation des résultats                           |
-
-| API REST              | Communication entre frontend et modèle IA             |
-
-| Monitoring            | Détection des changements de distribution des données |
-
-
-
-\## 5. Architecture technique
-
-
+5. Architecture technique
 
 Le projet est organisé autour de six composants principaux :
 
+Dataset : collecte et préparation des données.
 
+Machine Learning : entraînement et évaluation du modèle.
 
-1\. \*\*Dataset\*\* : collecte et préparation des données.
+Backend : exposition des fonctionnalités via FastAPI.
 
-2\. \*\*Machine Learning\*\* : entraînement et évaluation du modèle.
+Frontend : interface utilisateur React.
 
-3\. \*\*Backend\*\* : exposition des fonctionnalités via FastAPI.
+Persistance : stockage des analyses avec PostgreSQL.
 
-4\. \*\*Frontend\*\* : interface utilisateur React.
+MLOps : suivi des expériences, automatisation et monitoring.
 
-5\. \*\*Persistance\*\* : stockage des analyses avec PostgreSQL.
-
-6\. \*\*MLOps\*\* : suivi des expériences, automatisation et monitoring.
-
-
-
-\### Pipeline Machine Learning
-
-
-
-```mermaid
+Pipeline Machine Learning
 
 flowchart LR
+    A["Dataset CSV<br/>450 phrases"] --> B["Prétraitement"]
+    B --> C["Train / Test"]
+    C --> D["TF-IDF<br/>Word + Character"]
+    D --> E["Logistic Regression"]
+    E --> F["Évaluation"]
+    E --> G["MLflow"]
+    F --> H["Modèle final<br/>model.pkl"]
 
-&#x20;   A\["Dataset CSV<br/>450 phrases"] --> B\["Prétraitement"]
-
-&#x20;   B --> C\["Train / Test"]
-
-&#x20;   C --> D\["TF-IDF<br/>Word + Character"]
-
-&#x20;   D --> E\["Logistic Regression"]
-
-&#x20;   E --> F\["Évaluation"]
-
-&#x20;   E --> G\["MLflow"]
-
-&#x20;   F --> H\["Modèle final<br/>model.pkl"]
-
-```
-
-
-
-\### Architecture de déploiement
-
-
-
-```mermaid
+Architecture de déploiement
 
 flowchart TB
+    A["Utilisateur"] --> B["Frontend React<br/>Hugging Face Spaces"]
+    B <-->|"HTTPS / JSON"| C["FastAPI<br/>Render"]
+    C --> D["Modèle Scikit-learn"]
+    C <--> E[("PostgreSQL<br/>Render")]
+    F["GitHub Actions"] --> G["Evidently"]
+    E --> G
+    G --> H["Rapport Data Drift"]
 
-&#x20;   A\["Utilisateur"] --> B\["Frontend React<br/>Hugging Face Spaces"]
+Déploiement actuel :
 
-&#x20;   B <-->|"HTTPS / JSON"| C\["FastAPI<br/>Render"]
+Frontend React : Hugging Face Spaces (Static).
 
-&#x20;   C --> D\["Modèle Scikit-learn"]
+Backend FastAPI : Render.
 
-&#x20;   C <--> E\[("PostgreSQL<br/>Render")]
+Base de données : PostgreSQL sur Render.
 
-&#x20;   F\["GitHub Actions"] --> G\["Evidently"]
+6. Technologies utilisées
 
-&#x20;   E --> G
+Domaine
 
-&#x20;   G --> H\["Rapport Data Drift"]
+Technologies
 
-```
+Langage principal
 
+Python
 
+Machine Learning
 
-\*\*Déploiement actuel :\*\*
+Scikit-learn
 
+Traitement des données
 
+Pandas, NumPy
 
-\- Frontend React : Hugging Face Spaces (Static).
+Vectorisation
 
-\- Backend FastAPI : Render.
+TF-IDF
 
-\- Base de données : PostgreSQL sur Render.
+Classification
 
+Logistic Regression
 
+Suivi des expériences
 
-\## 6. Technologies utilisées
+MLflow
 
+Backend
 
+FastAPI, Uvicorn
 
-| Domaine                | Technologies            |
+Frontend
 
-| ---------------------- | ----------------------- |
+React, TypeScript, Vite
 
-| Langage principal      | Python                  |
+Base de données
 
-| Machine Learning       | Scikit-learn            |
+PostgreSQL
 
-| Traitement des données | Pandas, NumPy           |
+Monitoring
 
-| Vectorisation          | TF-IDF                  |
+Evidently
 
-| Classification         | Logistic Regression     |
+Conteneurisation
 
-| Suivi des expériences  | MLflow                  |
+Docker
 
-| Backend                | FastAPI, Uvicorn        |
+Automatisation
 
-| Frontend               | React, TypeScript, Vite |
+GitHub Actions
 
-| Base de données        | PostgreSQL              |
+Hébergement frontend
 
-| Monitoring             | Evidently               |
+Hugging Face Spaces
 
-| Conteneurisation       | Docker                  |
+Hébergement backend
 
-| Automatisation         | GitHub Actions          |
+Render
 
-| Hébergement frontend   | Hugging Face Spaces     |
+Versionnement
 
-| Hébergement backend    | Render                  |
+Git et GitHub
 
-| Versionnement          | Git et GitHub           |
-
-
-
-\## 7. Structure du projet
-
-
-
-```text
+7. Structure du projet
 
 SentimentAI/
-
 │
-
 ├── backend/
-
 │   ├── main.py
-
 │   └── database.py
-
 │
-
 ├── dataset/
-
 │   ├── raw/
-
 │   │   └── sentiments.csv
-
 │   └── processed/
-
 │
-
 ├── training/
-
 │   ├── train.py
-
-│   ├── check\_dataset.py
-
-│   ├── add\_dataset.py
-
+│   ├── check_dataset.py
+│   ├── add_dataset.py
 │   ├── model.pkl
-
 │   └── metrics.json
-
 │
-
 ├── monitoring/
-
-│   ├── data\_drift.py
-
+│   ├── data_drift.py
 │   └── reports/
-
 │
-
 ├── frontend/
-
 │   ├── src/
-
 │   ├── public/
-
 │   ├── package.json
-
 │   └── vite.config.ts
-
 │
-
 ├── scripts/
-
-│   └── import\_history.py
-
+│   └── import_history.py
 │
-
 ├── tests/
-
 │
-
 ├── .github/
-
 │   └── workflows/
-
 │       ├── ci.yml
-
 │       └── data-drift.yml
-
 │
-
 ├── Dockerfile
-
 ├── docker-compose.yml
-
 ├── .dockerignore
-
 ├── requirements.txt
-
 └── README.md
 
-```
+8. Dataset
 
+Le dataset utilisé pour entraîner le modèle est sentiments.csv.
 
+Il contient 450 phrases, réparties de manière équilibrée :
 
-\## 8. Dataset
+Langue
 
+Positif
 
+Négatif
 
-Le dataset utilisé pour entraîner le modèle est `sentiments.csv`.
+Neutre
 
+Total
 
+Français
 
-Il contient \*\*450 phrases\*\*, réparties de manière équilibrée :
+50
 
+50
 
+50
 
-| Langue    | Positif | Négatif |  Neutre |   Total |
+150
 
-| --------- | ------: | ------: | ------: | ------: |
+Anglais
 
-| Français  |      50 |      50 |      50 |     150 |
+50
 
-| Anglais   |      50 |      50 |      50 |     150 |
+50
 
-| Malagasy  |      50 |      50 |      50 |     150 |
+50
 
-| \*\*Total\*\* | \*\*150\*\* | \*\*150\*\* | \*\*150\*\* | \*\*450\*\* |
+150
 
+Malagasy
 
+50
+
+50
+
+50
+
+150
+
+Total
+
+150
+
+150
+
+150
+
+450
 
 Les trois classes de classification sont :
 
+positif
 
+negatif
 
-\- `positif`
+neutre
 
-\- `negatif`
-
-\- `neutre`
-
-
-
-\## 9. Entraînement du modèle
-
-
+9. Entraînement du modèle
 
 Le modèle utilise une approche de Machine Learning supervisé.
 
+Étapes d'entraînement
 
+Chargement du dataset.
 
-\### Étapes d'entraînement
+Nettoyage et préparation des textes.
 
+Ajout d'un marqueur de langue.
 
+Séparation des données en ensembles d'entraînement et de test.
 
-1\. Chargement du dataset.
+Vectorisation TF-IDF avec des caractéristiques de mots et de caractères.
 
-2\. Nettoyage et préparation des textes.
+Classification avec Logistic Regression.
 
-3\. Ajout d'un marqueur de langue.
+Évaluation et comparaison des modèles.
 
-4\. Séparation des données en ensembles d'entraînement et de test.
+Sauvegarde du modèle final.
 
-5\. Vectorisation TF-IDF avec des caractéristiques de mots et de caractères.
-
-6\. Classification avec Logistic Regression.
-
-7\. Évaluation et comparaison des modèles.
-
-8\. Sauvegarde du modèle final.
-
-
-
-\### Résultats obtenus
-
-
+Résultats obtenus
 
 Sur la dernière évaluation réalisée :
 
+Métrique
 
+Résultat
 
-| Métrique        | Résultat |
+Accuracy
 
-| --------------- | -------: |
+99,12 %
 
-| Accuracy        |  99,12 % |
+Precision macro
 
-| Precision macro |  99,15 % |
+99,15 %
 
-| Recall macro    |  99,12 % |
+Recall macro
 
-| F1-score macro  |  99,12 % |
+99,12 %
 
+F1-score macro
 
+99,12 %
 
 Ces résultats proviennent d'une séparation train/test sur le dataset actuel. Les données sont en partie synthétiques et construites à partir de formulations répétitives : ces scores ne garantissent donc pas une précision équivalente sur des textes réels inconnus. Des données plus diversifiées et une validation par des locuteurs natifs, notamment en malgache, restent nécessaires.
 
-
-
-\### Exécuter l'entraînement
-
-
-
-```powershell
+Exécuter l'entraînement
 
 python training/train.py
 
-```
+Vérifier le dataset
 
-
-
-\### Vérifier le dataset
-
-
-
-```powershell
-
-python training/check\_dataset.py
-
-```
-
-
+python training/check_dataset.py
 
 Le modèle final est sauvegardé dans :
 
-
-
-```text
-
 training/model.pkl
-
-```
-
-
 
 Les métriques sont sauvegardées dans :
 
-
-
-```text
-
 training/metrics.json
 
-```
+10. Installation et exécution locale
 
+Prérequis
 
+Python 3.12 recommandé
 
-\## 10. Installation et exécution locale
+Node.js et npm
 
+Git
 
+Un éditeur de code (Visual Studio Code recommandé)
 
-\### Prérequis
-
-
-
-\- Python 3.12 recommandé
-
-\- Node.js et npm
-
-\- Git
-
-\- Un éditeur de code (Visual Studio Code recommandé)
-
-
-
-\### 1. Cloner le repository
-
-
-
-```bash
+1. Cloner le repository
 
 git clone https://github.com/John-Smith-69/SentimentAI.git
-
 cd SentimentAI
 
-```
-
-
-
-\### 2. Créer un environnement virtuel Python
-
-
-
-```powershell
+2. Créer un environnement virtuel Python
 
 python -m venv .venv
+.venv\Scripts\Activate.ps1
 
-.venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-\### 3. Installer les dépendances
-
-
-
-```powershell
+3. Installer les dépendances
 
 python -m pip install --upgrade pip
-
 pip install -r requirements.txt
 
-```
-
-
-
-\### 4. Lancer le backend
-
-
+4. Lancer le backend
 
 Depuis la racine du projet :
 
-
-
-```powershell
-
 uvicorn backend.main:app --reload
-
-```
-
-
 
 L'API sera accessible à :
 
-
-
-```text
-
 http://127.0.0.1:8000
-
-```
-
-
 
 Documentation interactive :
 
-
-
-```text
-
 http://127.0.0.1:8000/docs
 
-```
-
-
-
-\### 5. Lancer le frontend
-
-
+5. Lancer le frontend
 
 Dans un deuxième terminal :
 
-
-
-```powershell
-
 cd frontend
-
 npm install
-
 npm run dev
 
-```
+Le frontend utilise l'adresse de l'API configurée dans son fichier .env (VITE_API_URL). Pour un environnement local, configure cette variable avec l'adresse du backend local.
 
-
-
-Le frontend utilise l'adresse de l'API configurée dans son fichier `.env` (`VITE\_API\_URL`). Pour un environnement local, configure cette variable avec l'adresse du backend local.
-
-
-
-\## 11. API REST
-
-
+11. API REST
 
 L'API FastAPI fournit les principaux endpoints suivants :
 
+Méthode
 
+Endpoint
 
-| Méthode | Endpoint                 | Description                              |
+Description
 
-| ------- | ------------------------ | ---------------------------------------- |
+GET
 
-| GET     | `/`                      | Vérification de l'API                    |
+/
 
-| GET     | `/health`                | État du service et de la base de données |
+Vérification de l'API
 
-| POST    | `/predict`               | Analyse d'un texte                       |
+GET
 
-| GET     | `/history`               | Consultation de l'historique             |
+/health
 
-| DELETE  | `/history/{analysis\_id}` | Suppression d'une analyse                |
+État du service et de la base de données
 
+POST
 
+/predict
 
-\### Exemple de prédiction
+Analyse d'un texte
 
+GET
 
+/history
+
+Consultation de l'historique
+
+DELETE
+
+/history/{analysis_id}
+
+Suppression d'une analyse
+
+Exemple de prédiction
 
 Requête :
 
-
-
-```json
-
 {
-
-&#x20; "text": "Je suis très satisfait de ce produit.",
-
-&#x20; "language": "fr"
-
+  "text": "Je suis très satisfait de ce produit.",
+  "language": "fr"
 }
-
-```
-
-
 
 L'API retourne notamment :
 
+Le sentiment prédit.
 
+Le score de confiance.
 
-\- Le sentiment prédit.
-
-\- Le score de confiance.
-
-\- Les probabilités des différentes classes.
-
-
+Les probabilités des différentes classes.
 
 La documentation Swagger permet de tester les endpoints directement :
 
+https://sentimentai-api-ckpp.onrender.com/docs
 
+12. MLOps et monitoring
 
-\[https://sentimentai-api-ckpp.onrender.com/docs](https://sentimentai-api-ckpp.onrender.com/docs)
-
-
-
-\## 12. MLOps et monitoring
-
-
-
-\### MLflow
-
-
+MLflow
 
 MLflow est utilisé pour :
 
+Suivre les expériences d'entraînement.
 
+Enregistrer les paramètres.
 
-\- Suivre les expériences d'entraînement.
+Enregistrer les métriques.
 
-\- Enregistrer les paramètres.
+Conserver les artefacts des modèles.
 
-\- Enregistrer les métriques.
-
-\- Conserver les artefacts des modèles.
-
-
-
-\### GitHub Actions
-
-
+GitHub Actions
 
 Les workflows automatisent :
 
+Les vérifications du projet.
 
+Les tests du pipeline CI.
 
-\- Les vérifications du projet.
+L'exécution périodique du monitoring.
 
-\- Les tests du pipeline CI.
-
-\- L'exécution périodique du monitoring.
-
-
-
-\### Evidently
-
-
+Evidently
 
 Evidently permet de surveiller le Data Drift en comparant les données de référence avec les analyses récentes.
 
-
-
 Les rapports HTML sont générés et archivés comme artefacts des workflows GitHub Actions.
 
-
-
-\### Docker
-
-
+Docker
 
 Docker permet de construire une image de l'API et d'exécuter le backend dans un environnement conteneurisé.
 
-
-
 Pour lancer le projet avec Docker Compose :
-
-
-
-```powershell
 
 docker compose up --build
 
-```
-
-
-
-\## 13. Limites et perspectives d'amélioration
-
-
+13. Limites et perspectives d'amélioration
 
 Les améliorations futures envisagées sont :
 
+Augmenter la taille et la diversité du dataset.
 
+Collecter davantage de phrases réelles.
 
-\- Augmenter la taille et la diversité du dataset.
+Faire valider les exemples malgaches par des locuteurs natifs.
 
-\- Collecter davantage de phrases réelles.
+Améliorer la généralisation du modèle.
 
-\- Faire valider les exemples malgaches par des locuteurs natifs.
+Comparer plusieurs algorithmes de classification.
 
-\- Améliorer la généralisation du modèle.
+Ajouter des mécanismes de réentraînement.
 
-\- Comparer plusieurs algorithmes de classification.
+Améliorer le suivi des performances en production.
 
-\- Ajouter des mécanismes de réentraînement.
+14. Auteur et projet
 
-\- Améliorer le suivi des performances en production.
+Projet : SentimentAI
+Domaine : Intelligence artificielle et Machine Learning
+Type : Application web multilingue
+Langues prises en charge : Français, Anglais et Malagasy
 
+Repository GitHub : https://github.com/John-Smith-69/SentimentAI
 
+Application en ligne : https://huggingface.co/spaces/Nandrianina20/SentimentAI
 
-\## 14. Auteur et projet
-
-
-
-\*\*Projet :\*\* SentimentAI
-
-\*\*Domaine :\*\* Intelligence artificielle et Machine Learning
-
-\*\*Type :\*\* Application web multilingue
-
-\*\*Langues prises en charge :\*\* Français, Anglais et Malagasy
-
-
-
-Repository GitHub : \[https://github.com/John-Smith-69/SentimentAI](https://github.com/John-Smith-69/SentimentAI)
-
-
-
-Application en ligne : \[https://huggingface.co/spaces/Nandrianina20/SentimentAI](https://huggingface.co/spaces/Nandrianina20/SentimentAI)
-
-
-
-\---
-
-
-
-\\<p align="center">
-
-\&#x20; \\<strong>SentimentAI — Comprendre les émotions à travers le texte.\\</strong>
-
-\\</p>
-
-
-
+<p align="center">
+  <strong>SentimentAI — Comprendre les émotions à travers le texte.</strong>
+</p>
